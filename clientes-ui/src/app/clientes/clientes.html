@@ -1,0 +1,94 @@
+<div style="display:flex; justify-content:flex-end; margin: 12px 0;">
+  <button (click)="logout()" [disabled]="loadingLogout">
+    {{ loadingLogout ? 'Saliendo...' : 'Logout' }}
+  </button>
+</div>
+
+<div style="max-width: 950px; margin: 30px auto; font-family: Arial;">
+  <div style="display:flex; justify-content:space-between; align-items:center;">
+    <h2>Clientes</h2>
+  </div>
+
+  <div *ngIf="errorMsg" style="background:#ffe5e5; padding:10px; border:1px solid #ffb3b3; margin: 10px 0;">
+    {{ errorMsg }}
+  </div>
+
+  <form [formGroup]="form" (ngSubmit)="guardar()" style="border:1px solid #ddd; padding:16px; border-radius:8px;">
+    <h3 style="margin-top:0;">Nuevo cliente</h3>
+
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+      <div>
+        <label>Identificación</label>
+        <input formControlName="identificacion" style="width:100%; padding:10px;" />
+        <small style="color:red" *ngIf="form.get('identificacion')?.touched && form.get('identificacion')?.invalid">
+          Obligatorio.
+        </small>
+      </div>
+
+      <div>
+        <label>Email</label>
+        <input formControlName="email" style="width:100%; padding:10px;" />
+        <small style="color:red" *ngIf="form.get('email')?.touched && form.get('email')?.invalid">
+          Email inválido.
+        </small>
+      </div>
+
+      <div>
+        <label>Nombres</label>
+        <input formControlName="nombres" style="width:100%; padding:10px;" />
+        <small style="color:red" *ngIf="form.get('nombres')?.touched && form.get('nombres')?.invalid">
+          Obligatorio.
+        </small>
+      </div>
+
+      <div>
+        <label>Apellidos</label>
+        <input formControlName="apellidos" style="width:100%; padding:10px;" />
+        <small style="color:red" *ngIf="form.get('apellidos')?.touched && form.get('apellidos')?.invalid">
+          Obligatorio.
+        </small>
+      </div>
+
+      <div>
+        <label>Teléfono</label>
+        <input formControlName="telefono" style="width:100%; padding:10px;" />
+        <small style="color:red" *ngIf="form.get('telefono')?.touched && form.get('telefono')?.invalid">
+          Obligatorio.
+        </small>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="saving || form.invalid" style="margin-top:12px; padding:10px 14px;">
+      {{ saving ? 'Guardando...' : 'Guardar' }}
+    </button>
+  </form>
+
+  <h3 style="margin-top:22px;">Listado</h3>
+
+  <div *ngIf="loading">Cargando...</div>
+
+  <table style="width:100%; border-collapse: collapse;" *ngIf="!loading">
+    <thead>
+      <tr>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:8px;">ID</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:8px;">Identificación</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:8px;">Cliente</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:8px;">Email</th>
+        <th style="border-bottom:1px solid #ccc; text-align:left; padding:8px;">Teléfono</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let c of clientes">
+        <td style="border-bottom:1px solid #eee; padding:8px;">{{ c.clienteId }}</td>
+        <td style="border-bottom:1px solid #eee; padding:8px;">{{ c.identificacion }}</td>
+        <td style="border-bottom:1px solid #eee; padding:8px;">{{ c.nombres }} {{ c.apellidos }}</td>
+        <td style="border-bottom:1px solid #eee; padding:8px;">{{ c.email }}</td>
+        <td style="border-bottom:1px solid #eee; padding:8px;">{{ c.telefono }}</td>
+      </tr>
+
+      <tr *ngIf="clientes.length === 0">
+        <td colspan="5" style="padding:12px;">Sin clientes.</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
